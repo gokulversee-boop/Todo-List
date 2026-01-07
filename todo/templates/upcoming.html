@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Upcoming List</title>
+    </head>
+
+       <body>
+        <center>
+            <br>
+        <h2 style="color: blue;">Upcoming Task List</h2><br>
+        <table border="1">
+            <tr><br>
+                <th>Task Name</th>
+                <th>Created On</th>
+                <th>Due Date</th>
+            </tr>
+            {% for data in upcoming %}
+            <tr>
+                <td>{{ data[1] }}</td>
+                <td>{{ data[2] }}</td>
+                <td>{{ data[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('index') }}">Back</a>
+        </center>
+    </body>
+</html>

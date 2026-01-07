@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Today List</title>
+    </head>
+
+       <body>
+        <center>
+        <h2>Today's Task List</h2>
+        <table border="1">
+            <tr><br>
+                <th>Task Name</th>
+                <th>Created On</th>
+                <th>Due Date</th>
+            </tr>
+            {% for data in today %}
+            <tr>
+                <td>{{ data[1] }}</td>
+                <td>{{ data[2] }}</td>
+                <td>{{ data[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('index') }}">Back</a>
+        </center>
+    </body>
+</html>

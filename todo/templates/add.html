@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add List</title>
+    </head>
+
+    <body>
+        <center>
+        <h2>Add Todo List</h2>
+        <form action="{{url_for ('add') }}" method="POST">
+            <table>
+                <tr>
+                    <td>Task Description:</td>
+                    <td><input type="text" name="description" required></td>
+                </tr>
+                <tr>
+                    <td>Due Date:</td>
+                    <td><input type="date" name="date"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><input type="submit" value="Save Task" style="background-color: aqua;"></td>
+                </tr>
+            </table>
+        </form>
+        <br>
+        <a href="{{ url_for('index') }}">Back</a>
+    </center>
+    </body>
+</html>

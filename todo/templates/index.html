@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Todo List</title>
+    </head>
+
+    <body>
+        <center>
+        <h2>Task List Page</h2>
+
+        <table>
+        <tr>
+        <td><div align="left"><button style="background-color: greenyellow;"><a href="/today">Today's Task</a></button></div></td>
+        <td><div align="center"></div><button style="background-color:greenyellow;"><a href="/upcoming">Upcoming Task</a></button></td></div></td>
+        <td><div align="right"></div><button style="background-color:greenyellow;"><a href="/add">Add Task</a></button><br></td>
+        </tr>
+        </table>
+        <table border="1">
+            <tr><br>
+                <th>Task Name</th>
+                <th>Created On</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+            {% for data in datas %}
+            <tr>
+                <td>{{ data[1] }}</td>
+                <td>{{ data[2] }}</td>
+                <td>{{ data[3] }}</td>
+                <td>
+            {% set today_str = today.strftime('%Y-%m-%d') %}
+            
+            {% if data[3] == today_str %}
+                <span style="color: blue;">Today</span>
+            {% elif data[3] < today_str %}
+                <span style="color: red;">Overdue</span>
+            {% else %}
+                <span style="color: green;">Upcoming</span>
+            {% endif %}
+        </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </center>
+
+    </body>
+</html>
